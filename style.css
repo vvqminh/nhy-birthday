@@ -8,14 +8,15 @@ body {
   overflow: hidden;
 }
 
-/* Dòng chữ tiêu đề ngoài - Phóng to */
+/* Dòng chữ tiêu đề ngoài */
 h1 {
   position: fixed;
   margin: 0 auto;
   bottom: 5%;
   left: 0;
   right: 0;
-  width: 20em;
+  width: 90%;
+  max-width: 20em;
   text-align: center;
   font-size: 3.2em;
   font-weight: 100;
@@ -27,7 +28,7 @@ h1 {
   z-index: 10;
 }
 
-/* Cây nến - Phóng to */
+/* Cây nến */
 #candle {
   position: absolute;
   left: calc(50% - 1.35em);
@@ -39,11 +40,12 @@ h1 {
   transition: opacity 0.5s ease;
 }
 
-/* Quầng sáng ngọn lửa */
+/* Quầng sáng ngọn lửa - nằm trong #top nên tự canh giữa
+   theo ngọn lửa ở MỌI kích thước màn hình, không cần số cố định riêng cho mobile */
 #glow {
   position: absolute;
   left: calc(50% - .18em);
-  bottom: calc(30% + 16.2em);
+  bottom: 0.9em;
   width: 0.36em;
   height: 0.36em;
   border-radius: 100%;
@@ -193,13 +195,14 @@ h1 {
 .stripe:nth-child(4) { top: 7.2em; opacity: 0.65; }
 .stripe:nth-child(5) { top: 8.7em; opacity: 0.6; }
 
-/* Styles cho bức thư - Đã mở rộng kích thước và thay đổi font chữ */
+/* Styles cho bức thư */
 #letter {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh; /* tính đúng chiều cao thật trên mobile, tránh bị thanh địa chỉ che */
   background: rgba(0, 0, 0, 0.6);
   display: flex;
   justify-content: center;
@@ -215,27 +218,26 @@ h1 {
   visibility: visible;
 }
 
-/* Khung lá thư - Phóng to hơn (max-width: 600px, padding: 45px) */
 .letter-content {
   background: #fff8eb;
   padding: 45px;
   border-radius: 20px;
   max-width: 600px;
   width: 88%;
+  box-sizing: border-box;
   text-align: center;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
   border: 3px solid #f1c40f;
   transform: translateY(30px);
   transition: transform 0.6s ease;
   color: #2c2c2c;
-  font-family: 'Dancing Script', cursive; /* Font chữ viết tay nghệ thuật */
+  font-family: 'Dancing Script', cursive;
 }
 
 #letter.show .letter-content {
   transform: translateY(0);
 }
 
-/* Tiêu đề thư - Phóng to & in đậm */
 .letter-content h2 {
   font-family: "Sacramento", cursive;
   font-size: 2.5em;
@@ -244,7 +246,6 @@ h1 {
   margin-bottom: 10px;
 }
 
-/* Nội dung thư - Phóng to & in đậm */
 .letter-content p {
   line-height: 1.6;
   font-size: 1.7em;
@@ -253,7 +254,6 @@ h1 {
   margin: 15px 0;
 }
 
-/* Chữ ký trong thư */
 .letter-content .signature {
   font-size: 2em;
   font-weight: 700;
@@ -261,7 +261,6 @@ h1 {
   margin-top: 25px;
 }
 
-/* Nút đóng */
 #close-btn {
   margin-top: 20px;
   padding: 10px 28px;
@@ -279,4 +278,101 @@ h1 {
 #close-btn:hover {
   background-color: #e0385b;
   transform: scale(1.05);
+}
+
+/* ==========================================
+   TỐI ƯU TỈ LỆ DÀNH RIÊNG CHO ĐIỆN THOẠI
+   ========================================== */
+@media (max-width: 600px) {
+  h1 {
+    /* clamp = tự co giãn mượt theo bề rộng máy, không nhảy cấp cứng nhắc */
+    font-size: clamp(1.6em, 7vw, 2.4em);
+    bottom: 8%;
+  }
+
+  #candle {
+    font-size: clamp(1em, 4.2vw, 1.4em); /* Thu nhỏ nến vừa màn hình điện thoại */
+    bottom: 26%;
+  }
+
+  .letter-content {
+    padding: 25px 20px;
+    width: 90%;
+    max-height: 85dvh;
+    max-height: 85vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .letter-content h2 {
+    font-size: clamp(1.6em, 7vw, 2em);
+  }
+
+  .letter-content p {
+    font-size: clamp(1.05em, 4.5vw, 1.3em);
+    margin: 10px 0;
+  }
+
+  .letter-content .signature {
+    font-size: clamp(1.2em, 5vw, 1.5em);
+    margin-top: 15px;
+  }
+
+  #close-btn {
+    padding: 8px 22px;
+    font-size: 1em;
+    margin-top: 15px;
+  }
+}
+
+/* Điện thoại rất nhỏ (iPhone SE và tương tự, < 380px) */
+@media (max-width: 380px) {
+  h1 {
+    font-size: 1.5em;
+    bottom: 7%;
+  }
+
+  #candle {
+    font-size: 0.9em;
+    bottom: 23%;
+  }
+
+  .letter-content {
+    padding: 20px 16px;
+  }
+}
+
+/* Màn hình ngang (landscape) trên điện thoại - chiều cao thấp */
+@media (max-height: 500px) and (orientation: landscape) {
+  h1 {
+    font-size: 1.4em;
+    bottom: 4%;
+  }
+
+  #candle {
+    font-size: 0.95em;
+    bottom: 14%;
+  }
+
+  .letter-content {
+    max-height: 90dvh;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 18px 25px;
+  }
+
+  .letter-content h2 {
+    font-size: 1.6em;
+    margin-bottom: 5px;
+  }
+
+  .letter-content p {
+    font-size: 1em;
+    margin: 6px 0;
+  }
+
+  .letter-content .signature {
+    font-size: 1.2em;
+    margin-top: 10px;
+  }
 }
