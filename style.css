@@ -8,14 +8,15 @@ body {
   overflow: hidden;
 }
 
-/* Dòng chữ tiêu đề ngoài - Phóng to */
+/* Dòng chữ tiêu đề ngoài */
 h1 {
   position: fixed;
   margin: 0 auto;
   bottom: 5%;
   left: 0;
   right: 0;
-  width: 20em;
+  width: 90%;
+  max-width: 20em;
   text-align: center;
   font-size: 3.2em;
   font-weight: 100;
@@ -27,7 +28,7 @@ h1 {
   z-index: 10;
 }
 
-/* Cây nến - Phóng to */
+/* Cây nến */
 #candle {
   position: absolute;
   left: calc(50% - 1.35em);
@@ -193,7 +194,7 @@ h1 {
 .stripe:nth-child(4) { top: 7.2em; opacity: 0.65; }
 .stripe:nth-child(5) { top: 8.7em; opacity: 0.6; }
 
-/* Styles cho bức thư - Đã mở rộng kích thước và thay đổi font chữ */
+/* Styles cho bức thư */
 #letter {
   position: fixed;
   top: 0;
@@ -215,27 +216,26 @@ h1 {
   visibility: visible;
 }
 
-/* Khung lá thư - Phóng to hơn (max-width: 600px, padding: 45px) */
 .letter-content {
   background: #fff8eb;
   padding: 45px;
   border-radius: 20px;
   max-width: 600px;
   width: 88%;
+  box-sizing: border-box;
   text-align: center;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
   border: 3px solid #f1c40f;
   transform: translateY(30px);
   transition: transform 0.6s ease;
   color: #2c2c2c;
-  font-family: 'Dancing Script', cursive; /* Font chữ viết tay nghệ thuật */
+  font-family: 'Dancing Script', cursive;
 }
 
 #letter.show .letter-content {
   transform: translateY(0);
 }
 
-/* Tiêu đề thư - Phóng to & in đậm */
 .letter-content h2 {
   font-family: "Sacramento", cursive;
   font-size: 2.5em;
@@ -244,7 +244,6 @@ h1 {
   margin-bottom: 10px;
 }
 
-/* Nội dung thư - Phóng to & in đậm */
 .letter-content p {
   line-height: 1.6;
   font-size: 1.7em;
@@ -253,7 +252,6 @@ h1 {
   margin: 15px 0;
 }
 
-/* Chữ ký trong thư */
 .letter-content .signature {
   font-size: 2em;
   font-weight: 700;
@@ -261,7 +259,6 @@ h1 {
   margin-top: 25px;
 }
 
-/* Nút đóng */
 #close-btn {
   margin-top: 20px;
   padding: 10px 28px;
@@ -279,4 +276,48 @@ h1 {
 #close-btn:hover {
   background-color: #e0385b;
   transform: scale(1.05);
+}
+
+/* ==========================================
+   TỐI ƯU TỈ LỆ DÀNH RIÊNG CHO ĐIỆN THOẠI
+   ========================================== */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2.2em;
+    bottom: 8%;
+  }
+
+  #candle {
+    font-size: 1.3em; /* Thu nhỏ nến vừa màn hình điện thoại */
+    bottom: 28%;
+  }
+
+  #glow {
+    bottom: calc(28% + 11.7em);
+  }
+
+  .letter-content {
+    padding: 25px 20px;
+    width: 90%;
+  }
+
+  .letter-content h2 {
+    font-size: 2em;
+  }
+
+  .letter-content p {
+    font-size: 1.3em;
+    margin: 10px 0;
+  }
+
+  .letter-content .signature {
+    font-size: 1.5em;
+    margin-top: 15px;
+  }
+
+  #close-btn {
+    padding: 8px 22px;
+    font-size: 1em;
+    margin-top: 15px;
+  }
 }
